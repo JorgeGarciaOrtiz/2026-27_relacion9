@@ -56,8 +56,8 @@ if (isset($_POST["login"])) {
 
     // ==========================================================
 
-    // Comprobamos con la ACL si el usuario existe y la contraseña es correcta
-    if ($acl->esValido($nick, $contrasena)) {
+    // Comprobamos con la ACL si el usuario existe, la contraseña es correcta y no está borrado
+    if ($acl->esValido($nick, $contrasena) && !$acl->getBorrado($acl->getCodUsuario($nick))) {
 
         // Obtenemos el código del usuario para pedir sus datos a la ACL
         $codUsuario = $acl->getCodUsuario($nick);
@@ -74,7 +74,7 @@ if (isset($_POST["login"])) {
         // Redirijo al destino para que no se vuelva a enviar el formulario
         header("Location: $destino");
         exit;
-
+        
     } else {
         // Si no es correcto, guardamos el error
         $errores["login"][] = "Usuario o contraseña incorrectos";

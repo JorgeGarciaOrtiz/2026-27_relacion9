@@ -27,12 +27,31 @@ spl_autoload_register(function ($clase) {
 // Incluyo la plantilla y la librería de validación de la aplicación
 include_once(RUTABASE . "/aplicacion/plantilla/plantilla.php");
 include_once(RUTABASE . "/scripts/librerias/validacion.php");
+// Incluyo los datos de conexión a la base de datos (sacados del .env)
+include_once(RUTABASE . "/aplicacion/config/acceso_bd.php");
+
+// Desactivo las excepciones de mysqli para controlar yo los errores
+mysqli_report(MYSQLI_REPORT_OFF);
 
 // Inicio la sesión para poder usar $_SESSION
 session_start();
 
-// Creo el objeto ACL: guarda los usuarios, los roles y los permisos
-$acl = new ACLArray();
+// Creo el objeto ACL: guarda los usuarios, los roles y los permisos en la base de datos
+$acl = new ACLBD($servidor, $usuario, $contrasenia, $basedatos);
+
+// Si todavía no hay roles en la BD, creo los roles iniciales
+if (!$acl->dameRoles()) {
+
+    // Role normal: solo permiso 1
+    $acl->anadirRole("normales", [1 => true]);
+
+    // Role administrador: permisos 1, 2 (acceso a tablas) y 3 (edición de tablas)
+    $acl->anadirRole("administradores", [1 => true, 2 => true, 3 => true]);
+
+    // Usuario administrador inicial para poder entrar al CRUD
+    $acl->anadirUsuario("Jorge García", "jorge", "jorge1234", $acl->getCodRole("administradores"));
+}
+
 // Creo el objeto Acceso: guarda quién está conectado en este momento
 $acceso = new Acceso();
 
