@@ -64,5 +64,7 @@ function cuerpo()
     <a href="metodosMagicos.php">Metodos magicos</a>
     <br>
     <a href="pruebaCookies-Sesiones.php">Cookies y sesiones</a>
+    <br>
+    <a href="pru_bd.php">Base de datos</a>
 <?php
 }
