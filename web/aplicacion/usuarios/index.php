@@ -171,6 +171,7 @@ function cuerpo(array $usuarios, array $filtros)
             <th>Fecha Nac.</th>
             <th>Provincia</th>
             <th>Borrado</th>
+            <th>Foto</th>
             <th>Operaciones</th>
         </tr>
 
@@ -182,6 +183,8 @@ function cuerpo(array $usuarios, array $filtros)
                 <td><?= $fila["fecha_nacimiento"] ? date("d/m/Y", strtotime($fila["fecha_nacimiento"])) : "" ?></td>
                 <td><?= htmlspecialchars($fila["provincia"]) ?></td>
                 <td><?= $fila["borrado"] ? "Sí" : "No" ?></td>
+                <!-- Foto (si no tiene, la que hay por defecto) -->
+                <td><img src="/imagenes/fotos/<?= $fila["foto"] ?: "defecto.png" ?>" alt="Foto" width="60"></td>
                 <td>
                     <!-- Ver: solo hace falta el permiso 2 -->
                     <a href="verUsuario.php?cod=<?= $fila["cod_usuario"] ?>">
