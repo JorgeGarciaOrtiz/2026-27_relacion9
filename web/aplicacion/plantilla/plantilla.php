@@ -91,6 +91,11 @@ function inicioCuerpo(string $cabecera, ?array $ubicacion = null)
                         <?php } ?>
 
                         <li><a href="/aplicacion/texto/verTextos.php">Ver textos</a></li>
+
+                        <!-- El botón Usuarios solo lo ve quien tiene el permiso 2 -->
+                        <?php if ($acceso->puedePermiso(2)) { ?>
+                            <li><a href="/aplicacion/usuarios/index.php">Usuarios</a></li>
+                        <?php } ?>
                     <?php } ?>
                 </ul>
             </div>
