@@ -116,7 +116,7 @@ finCabecera();
 
 // Cuerpo de la página
 inicioCuerpo($titulo, $ubicacion);
-cuerpo($usuarios, $filtros);
+cuerpo($usuarios, $filtros, $acceso->puedePermiso(3));
 finCuerpo();
 
 // ==========================================================
@@ -130,11 +130,10 @@ function cabecera() {}
  *
  * @param array $usuarios Usuarios que se muestran en la tabla
  * @param array $filtros Filtros y orden elegidos
+ * @param bool $puedeEditar Si el usuario tiene el permiso 3 (crear, modificar y borrar)
  */
-function cuerpo(array $usuarios, array $filtros)
+function cuerpo(array $usuarios, array $filtros, bool $puedeEditar)
 {
-    // Para poder usar $acceso dentro de la función
-    global $acceso;
 ?>
     <!-- Formulario para filtrar y ordenar -->
     <form action="" method="get">
@@ -200,7 +199,7 @@ function cuerpo(array $usuarios, array $filtros)
                     </a>
 
                     <!-- Modificar y borrar: hace falta también el permiso 3 -->
-                    <?php if ($acceso->puedePermiso(3)) { ?>
+                    <?php if ($puedeEditar) { ?>
                         <a href="modificarUsuario.php?cod=<?= $fila["cod_usuario"] ?>">
                             <img src="/imagenes/24x24/modificar.png" alt="Modificar" title="Modificar">
                         </a>
@@ -215,7 +214,7 @@ function cuerpo(array $usuarios, array $filtros)
     <br>
 
     <!-- Botón para añadir un usuario (solo con permiso 3) -->
-    <?php if ($acceso->puedePermiso(3)) { ?>
+    <?php if ($puedeEditar) { ?>
         <a href="nuevoUsuario.php">
             <img src="/imagenes/24x24/nuevo.png" alt="Añadir"> Añadir Usuario
         </a>

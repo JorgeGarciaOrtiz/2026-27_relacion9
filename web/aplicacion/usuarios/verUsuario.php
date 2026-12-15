@@ -102,7 +102,7 @@ finCabecera();
 
 // Cuerpo de la página
 inicioCuerpo($titulo, $ubicacion);
-cuerpo($fila);
+cuerpo($fila, $acceso->puedePermiso(3));
 finCuerpo();
 
 // ==========================================================
@@ -115,11 +115,10 @@ function cabecera() {}
  * Función que muestra los datos del usuario
  *
  * @param array $fila Datos del usuario
+ * @param bool $puedeEditar Si el usuario tiene el permiso 3 (modificar y borrar)
  */
-function cuerpo(array $fila)
+function cuerpo(array $fila, bool $puedeEditar)
 {
-    // Para poder usar $acceso dentro de la función
-    global $acceso;
 ?>
     <!-- Datos del usuario (solo lectura) -->
     <form>
@@ -160,7 +159,7 @@ function cuerpo(array $fila)
     <br>
 
     <!-- Modificar y borrar: solo con permiso 3 -->
-    <?php if ($acceso->puedePermiso(3)) { ?>
+    <?php if ($puedeEditar) { ?>
         <a href="modificarUsuario.php?cod=<?= $fila["cod_usuario"] ?>">
             <img src="/imagenes/24x24/modificar.png" alt="Modificar"> Modificar Usuario
         </a>

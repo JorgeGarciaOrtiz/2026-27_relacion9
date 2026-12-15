@@ -487,6 +487,10 @@ function cuerpo(array $errores, array $datos, array $roles)
     <a href="verUsuario.php?cod=<?= $datos["cod_usuario"] ?>">
         <img src="/imagenes/24x24/ver.png" alt="Ver"> Ver Usuario
     </a>
+
+    <br><br>
+
+    <!-- Volver al listado -->
     <a href="index.php">Volver a usuarios</a>
 <?php
 }
