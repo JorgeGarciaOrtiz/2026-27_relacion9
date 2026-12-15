@@ -43,5 +43,7 @@ function cuerpo()
 {
 ?>
     <a href="./relacion8/">Relación 8</a>
+    <br>
+    <a href="../usuarios/index.php">Relación 9</a>
 <?php
 }

@@ -53,24 +53,32 @@ $filtros = [
     "orden" => $_GET["orden"] ?? "nick"
 ];
 
-// Empiezo la consulta (where 1 para poder añadir "and ..." después)
-$sentencia = "select * from usuarios where 1";
+// Aquí guardo las condiciones de los filtros que se hayan indicado
+$condiciones = [];
 
-// Si se ha escrito un nick, filtro por él (que lo contenga)
+// Si se ha escrito un nick, filtro por él
 if ($filtros["nick"] !== "") {
     $nick = $bd->escape_string($filtros["nick"]);
-    $sentencia .= " and nick like '%$nick%'";
+    $condiciones[] = "nick='$nick'";
 }
 
-// Si se ha escrito una provincia, filtro por ella (que la contenga)
+// Si se ha escrito una provincia, filtro por ella
 if ($filtros["provincia"] !== "") {
     $provincia = $bd->escape_string($filtros["provincia"]);
-    $sentencia .= " and provincia like '%$provincia%'";
+    $condiciones[] = "provincia='$provincia'";
 }
 
 // Si se ha elegido borrado sí (1) o no (0), filtro por él
 if ($filtros["borrado"] === "0" || $filtros["borrado"] === "1") {
-    $sentencia .= " and borrado = {$filtros["borrado"]}";
+    $condiciones[] = "borrado={$filtros["borrado"]}";
+}
+
+// Empiezo la consulta con todos los usuarios
+$sentencia = "select * from usuarios";
+
+// Si hay condiciones, las añado unidas con "and"
+if (count($condiciones) > 0) {
+    $sentencia .= " where " . implode(" and ", $condiciones);
 }
 
 // Solo dejo ordenar por estas columnas (por seguridad)
@@ -184,7 +192,7 @@ function cuerpo(array $usuarios, array $filtros)
                 <td><?= htmlspecialchars($fila["provincia"]) ?></td>
                 <td><?= $fila["borrado"] ? "Sí" : "No" ?></td>
                 <!-- Foto (si no tiene, la que hay por defecto) -->
-                <td><img src="/imagenes/fotos/<?= $fila["foto"] ?: "defecto.png" ?>" alt="Foto" width="60"></td>
+                <td><img src="/imagenes/fotos/<?= $fila["foto"] != "" ? $fila["foto"] : "defecto.png" ?>" alt="Foto" width="60"></td>
                 <td>
                     <!-- Ver: solo hace falta el permiso 2 -->
                     <a href="verUsuario.php?cod=<?= $fila["cod_usuario"] ?>">

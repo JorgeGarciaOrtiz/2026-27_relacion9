@@ -313,8 +313,9 @@ if (isset($_POST["modificar"])) {
     // Si se ha subido una foto nueva (el nombre no está vacío):
     if (isset($_FILES["foto"]) && $_FILES["foto"]["name"] !== "") {
 
-        // Cojo la extensión del archivo en minúsculas (jpg, png...)
-        $extension = mb_strtolower(pathinfo($_FILES["foto"]["name"], PATHINFO_EXTENSION));
+        // Separo el nombre del archivo por los puntos y cojo la última parte (la extensión)
+        $partes = explode(".", $_FILES["foto"]["name"]);
+        $extension = mb_strtolower($partes[count($partes) - 1]);
 
         // Si ha habido un error al subir o no es una imagen, dará error
         if ($_FILES["foto"]["error"] !== 0) {
@@ -322,8 +323,8 @@ if (isset($_POST["modificar"])) {
         } else if (!in_array($extension, ["jpg", "jpeg", "png", "gif"])) {
             $errores["foto"][] = "La foto tiene que ser jpg, jpeg, png o gif";
         } else {
-            // Genero un nombre aleatorio de 20 caracteres + la extensión
-            $foto = bin2hex(random_bytes(10)) . "." . $extension;
+            // Genero un nombre aleatorio de 20 caracteres (md5 de un número aleatorio, cortado a 20) + la extensión
+            $foto = mb_substr(md5(rand()), 0, 20) . "." . $extension;
         }
     }
 
@@ -475,7 +476,7 @@ function cuerpo(array $errores, array $datos, array $roles)
 
         <!-- Foto actual (si no tiene, la de por defecto) y botón para cambiarla -->
         <label for="foto">Foto: </label><br>
-        <img src="/imagenes/fotos/<?= $datos["foto"] ?: "defecto.png" ?>" alt="Foto" width="100"><br>
+        <img src="/imagenes/fotos/<?= $datos["foto"] != "" ? $datos["foto"] : "defecto.png" ?>" alt="Foto" width="100"><br>
         <input type="file" name="foto" id="foto"><br><br>
 
         <input type="submit" name="modificar" value="Modificar">

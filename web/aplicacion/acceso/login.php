@@ -9,7 +9,6 @@ $titulo = "Iniciar sesión";
 // Ruta de navegación de la página
 $ubicacion = [
     "Inicio" => "../../index.php",
-    "Relación 8" => "../practicas/relacion8/index.php",
     $titulo => ""
 ];
 

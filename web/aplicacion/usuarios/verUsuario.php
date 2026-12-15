@@ -155,7 +155,7 @@ function cuerpo(array $fila)
 
         <!-- Foto (si no tiene, la que hay por defecto) -->
         <label>Foto: </label><br>
-        <img src="/imagenes/fotos/<?= $fila["foto"] ?: "defecto.png" ?>" alt="Foto" width="100"><br>
+        <img src="/imagenes/fotos/<?= $fila["foto"] != "" ? $fila["foto"] : "defecto.png" ?>" alt="Foto" width="100"><br>
     </form>
     <br>
 
@@ -168,6 +168,8 @@ function cuerpo(array $fila)
             <img src="/imagenes/24x24/borrar.png" alt="Borrar"> Borrar Usuario
         </a>
     <?php } ?>
+
+    <br><br>
 
     <!-- Volver al listado -->
     <a href="index.php">Volver a usuarios</a>
